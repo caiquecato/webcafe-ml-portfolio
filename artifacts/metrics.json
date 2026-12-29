@@ -1,0 +1,303 @@
+{
+  "target": "target_et0_d1",
+  "features": [
+    "altitude_m",
+    "tmax",
+    "tmin",
+    "tmed",
+    "amplitude_termica",
+    "precipitacao",
+    "umidade_relativa",
+    "vento_max",
+    "radiacao",
+    "et0_hoje",
+    "et0_lag1",
+    "et0_media_7d",
+    "tmed_media_7d",
+    "precip_acum_7d",
+    "umidade_media_7d",
+    "mes_sin",
+    "mes_cos"
+  ],
+  "audit": {
+    "n_raw": 2928,
+    "n_removed_physical": 0,
+    "n_model_rows": 2920,
+    "date_start": "2025-11-16",
+    "date_end": "2026-11-15",
+    "outlier_criterion": "Regras físicas (tmax>=tmin, UR em [0,100], chuva/vento/radiacao/et0>=0) + monitoramento IQR (1.5x) calculado apenas no treino de cada fold.",
+    "iqr_outliers_flagged_in_cv_train_folds": 17
+  },
+  "cv_strategy": "TimeSeriesSplit(n_splits=5) agrupado por data única (sem vazamento)",
+  "cv_summary": {
+    "Baseline_Persistencia": {
+      "best_params": "et0_d+1 = et0_hoje",
+      "rmse_mean": 0.7526,
+      "rmse_std": 0.1044,
+      "mae_mean": 0.5681,
+      "r2_mean": 0.2212
+    },
+    "Ridge": {
+      "best_params": "alpha=10.0",
+      "rmse_mean": 0.7021,
+      "rmse_std": 0.1071,
+      "mae_mean": 0.573,
+      "r2_mean": 0.3347
+    },
+    "RandomForest": {
+      "best_params": "max_depth=None,min_leaf=5",
+      "rmse_mean": 0.7186,
+      "rmse_std": 0.0933,
+      "mae_mean": 0.5715,
+      "r2_mean": 0.2864
+    },
+    "HistGradientBoosting": {
+      "best_params": "max_depth=4,lr=0.03",
+      "rmse_mean": 0.7416,
+      "rmse_std": 0.1043,
+      "mae_mean": 0.5841,
+      "r2_mean": 0.2421
+    }
+  },
+  "best_model": "Ridge",
+  "holdout_days": 30,
+  "holdout_range": [
+    "2026-10-17",
+    "2026-11-15"
+  ],
+  "holdout_metrics": {
+    "Baseline_Persistencia": {
+      "rmse": 1.2782,
+      "mae": 1.0112,
+      "r2": 0.1036
+    },
+    "Ridge": {
+      "rmse": 1.1714,
+      "mae": 0.8747,
+      "r2": 0.247
+    }
+  },
+  "feature_importance": [
+    {
+      "feature": "et0_hoje",
+      "importance_mean": 0.6905,
+      "importance_std": 0.0543
+    },
+    {
+      "feature": "radiacao",
+      "importance_mean": 0.0645,
+      "importance_std": 0.0179
+    },
+    {
+      "feature": "precipitacao",
+      "importance_mean": 0.0617,
+      "importance_std": 0.0194
+    },
+    {
+      "feature": "vento_max",
+      "importance_mean": 0.033,
+      "importance_std": 0.0079
+    },
+    {
+      "feature": "precip_acum_7d",
+      "importance_mean": 0.0274,
+      "importance_std": 0.0085
+    },
+    {
+      "feature": "tmed",
+      "importance_mean": 0.0191,
+      "importance_std": 0.0046
+    },
+    {
+      "feature": "altitude_m",
+      "importance_mean": 0.0125,
+      "importance_std": 0.0066
+    },
+    {
+      "feature": "tmax",
+      "importance_mean": 0.0088,
+      "importance_std": 0.0033
+    },
+    {
+      "feature": "et0_lag1",
+      "importance_mean": 0.0087,
+      "importance_std": 0.0046
+    },
+    {
+      "feature": "amplitude_termica",
+      "importance_mean": 0.0085,
+      "importance_std": 0.0039
+    },
+    {
+      "feature": "mes_cos",
+      "importance_mean": 0.0023,
+      "importance_std": 0.0018
+    },
+    {
+      "feature": "tmed_media_7d",
+      "importance_mean": 0.0018,
+      "importance_std": 0.0107
+    },
+    {
+      "feature": "umidade_relativa",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "umidade_media_7d",
+      "importance_mean": 0.0,
+      "importance_std": 0.0
+    },
+    {
+      "feature": "tmin",
+      "importance_mean": -0.0007,
+      "importance_std": 0.0005
+    },
+    {
+      "feature": "mes_sin",
+      "importance_mean": -0.0011,
+      "importance_std": 0.0024
+    },
+    {
+      "feature": "et0_media_7d",
+      "importance_mean": -0.0343,
+      "importance_std": 0.011
+    }
+  ],
+  "standardized_coefficients": [
+    {
+      "feature": "et0_hoje",
+      "coef_padronizado": 0.8285
+    },
+    {
+      "feature": "radiacao",
+      "coef_padronizado": -0.2706
+    },
+    {
+      "feature": "et0_media_7d",
+      "coef_padronizado": 0.2398
+    },
+    {
+      "feature": "tmed_media_7d",
+      "coef_padronizado": 0.237
+    },
+    {
+      "feature": "precipitacao",
+      "coef_padronizado": -0.2238
+    },
+    {
+      "feature": "vento_max",
+      "coef_padronizado": -0.1782
+    },
+    {
+      "feature": "mes_sin",
+      "coef_padronizado": -0.1374
+    },
+    {
+      "feature": "precip_acum_7d",
+      "coef_padronizado": 0.1354
+    },
+    {
+      "feature": "altitude_m",
+      "coef_padronizado": 0.1256
+    },
+    {
+      "feature": "mes_cos",
+      "coef_padronizado": 0.103
+    },
+    {
+      "feature": "tmed",
+      "coef_padronizado": -0.0934
+    },
+    {
+      "feature": "et0_lag1",
+      "coef_padronizado": -0.0753
+    },
+    {
+      "feature": "amplitude_termica",
+      "coef_padronizado": -0.0746
+    },
+    {
+      "feature": "tmax",
+      "coef_padronizado": -0.0578
+    },
+    {
+      "feature": "tmin",
+      "coef_padronizado": 0.0122
+    },
+    {
+      "feature": "umidade_relativa",
+      "coef_padronizado": 0.0
+    },
+    {
+      "feature": "umidade_media_7d",
+      "coef_padronizado": 0.0
+    }
+  ],
+  "municipality_holdout": [
+    {
+      "municipio": "Poções",
+      "altitude_m": 760.0,
+      "rmse_baseline": 1.1843,
+      "rmse_best": 1.0052,
+      "mae_best": 0.7829,
+      "r2_best": 0.2452
+    },
+    {
+      "municipio": "Planalto",
+      "altitude_m": 950.0,
+      "rmse_baseline": 1.2248,
+      "rmse_best": 1.0981,
+      "mae_best": 0.8265,
+      "r2_best": 0.2461
+    },
+    {
+      "municipio": "Vitória da Conquista",
+      "altitude_m": 875.0,
+      "rmse_baseline": 1.2419,
+      "rmse_best": 1.1498,
+      "mae_best": 0.8411,
+      "r2_best": 0.2448
+    },
+    {
+      "municipio": "Ribeirão do Largo",
+      "altitude_m": 329.0,
+      "rmse_baseline": 1.2621,
+      "rmse_best": 1.1734,
+      "mae_best": 0.8619,
+      "r2_best": 0.2303
+    },
+    {
+      "municipio": "Barra do Choça",
+      "altitude_m": 872.0,
+      "rmse_baseline": 1.3395,
+      "rmse_best": 1.2069,
+      "mae_best": 0.9135,
+      "r2_best": 0.295
+    },
+    {
+      "municipio": "Encruzilhada",
+      "altitude_m": 633.0,
+      "rmse_baseline": 1.3051,
+      "rmse_best": 1.2148,
+      "mae_best": 0.8823,
+      "r2_best": 0.1983
+    },
+    {
+      "municipio": "Mata Verde",
+      "altitude_m": 804.0,
+      "rmse_baseline": 1.2512,
+      "rmse_best": 1.2284,
+      "mae_best": 0.8615,
+      "r2_best": 0.1142
+    },
+    {
+      "municipio": "Nova Canaã",
+      "altitude_m": 405.0,
+      "rmse_baseline": 1.403,
+      "rmse_best": 1.2735,
+      "mae_best": 1.0279,
+      "r2_best": 0.2474
+    }
+  ]
+}
